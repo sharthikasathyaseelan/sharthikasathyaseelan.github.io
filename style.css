@@ -1,0 +1,112 @@
+/* Deep, rich colors: warm cream text with a muted gold accent */
+:root {
+  --ink: #f3ece0;
+  --muted: #b9b2a3;
+  --accent: #d4a85f;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #17233a;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  counter-reset: chapter;
+}
+
+/* Every chapter has lots of empty space around it */
+section {
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Each chapter has its own deep color, like a day turning into night */
+#opening       { background: #17233a; }
+#childhood     { background: #1f4a4f; }
+#growing-up    { background: #4a2f3d; }
+#starting-work { background: #2c3f58; }
+#now           { background: #23413a; }
+#open-to       { background: #3b2f55; }
+#contact       { background: #10131c; }
+
+/* Keeps the text a comfortable width for reading */
+section > * {
+  width: 100%;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.5rem, 8vw, 4.25rem); line-height: 1.1; margin-bottom: 1.5rem; }
+h2 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 1.25rem; }
+
+/* A small chapter number above each heading: 01, 02, 03... */
+h2::before {
+  counter-increment: chapter;
+  content: counter(chapter, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+/* A short accent line under each heading */
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 1.25rem;
+  background: var(--accent);
+}
+
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+/* Text animation: each piece rises and fades in as you scroll to it */
+.js section > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.js section > *.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* The accent line draws itself after the heading appears */
+.js h2::after { width: 0; transition: width 1.2s ease 0.4s; }
+.js h2.visible::after { width: 3rem; }
+
+/* For people who prefer no motion: show everything plainly */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js section > * { opacity: 1; transform: none; transition: none; }
+  .js h2::after { width: 3rem; transition: none; }
+}
+/* Photos: fit the text column, rounded corners, never too tall */
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
