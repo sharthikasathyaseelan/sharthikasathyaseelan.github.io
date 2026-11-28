@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharthika | My Story</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CHAPTER 1: Opening -->
+  <section id="opening">
+    <h1>Hi there, and thank you for visiting.</h1>
+    <p>I’m Sharthika, someone far too curious for my own good. I love learning new things, especially about business, and I’m happy to start from scratch and put in the effort, whatever it takes.</p>
+    <p>Have I started a business? No. Have I taken steps towards one? No. Do I have an idea for one? Not yet. Will I start one? Of course I will.</p>
+    <p>I’m here to take it one step at a time until I’m where I want to be in life. This is a small piece of my world, shared with you and kept for myself, so I can see how far I’ve come as I move forward.</p>
+  </section>
+
+  <!-- CHAPTER 2: Childhood -->
+  <section id="childhood">
+    <h2>Childhood</h2>
+    <img src="PHOTO-2026-11-20-14-12-23.jpeg" alt="Sharthika as a child">
+    <p>I had a happy, ordinary childhood, with days that followed a simple routine. What I loved most were my school days, and I think they’re special for everyone. The excitement of meeting my friends every morning, and counting down to the morning break so we could run out and play.</p>
+  </section>
+
+  <!-- CHAPTER 3: Growing up -->
+  <section id="growing-up">
+    <h2>Growing up</h2>
+    <p>Growing up felt like a roller coaster, never knowing where the next road would lead. I’ve had my own struggles, but nothing I’d complain about, and I’m deeply grateful for where life has taken me. At school I was a very average student, but the most talkative one around my friends and family.</p>
+    <p>Making decisions while growing up is one of the hardest parts of life, and one of the most important, because our decisions lead us to where we end up. I have my regrets. But I’ve learned to accept them, remind myself that it’s okay, and look for the next step.</p>
+  </section>
+
+  <!-- CHAPTER 4: Starting my work -->
+  <section id="starting-work">
+    <h2>Starting my work</h2>
+    <p>I chose a very generic degree, a BA (Hons) in International Business Management, and honestly, it never gave me practical experience. There were times I wondered whether it was really what I wanted. I suspect that generic degree is one reason it took me so long to get where I am today.</p>
+    <p>I applied to more than 200 jobs before I landed my first role. Never giving up and never losing hope was the best thing I did, and I believe it’s the key to succeeding at anything.</p>
+  </section>
+
+  <!-- CHAPTER 5: What I do now -->
+  <section id="now">
+    <h2>What I do now</h2>
+    <img src="PHOTO-2026-11-20-14-12-21.jpeg" alt="Sharthika today">
+    <p>Today I work remotely as an operations executive. I joined as an intern, became a junior executive within 6 months, and an executive in admin and operations 6 months after that.</p>
+    <p>But the titles and promotions are the smaller part. What matters more to me is showing my team what I’m capable of and taking full ownership of my work. I’m not a 9-to-5 person. To grow, I want real projects and different roles that give me hands-on experience.</p>
+    <p>On the side, I’m learning about personal branding. I’ve also tried a few side hustles, and none of them worked out, but I’m still learning.</p>
+  </section>
+
+  <!-- CHAPTER 6: What I'm open to -->
+  <section id="open-to">
+    <h2>What I’m open to</h2>
+    <p>I’m open to any work that gives me real experience, not an ordinary 9-to-5 where the goal is to finish the task and clock out. Marketing, operations, finance, content writing: whatever the role, I want to take on the challenge and give your team my absolute best.</p>
+    <p>I bring strong leadership and communication skills, I take full ownership of what I’m given, and I deliver my best work for the people who trust me.</p>
+  </section>
+
+  <!-- CHAPTER 7: Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+<p>If you’d like me on your team, message me on <a href="https://www.linkedin.com/in/sharthika-sathyaseelan-6b308727b/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </section>
+
+<script>
+  // Tell the page that JavaScript is working
+  document.documentElement.classList.add("js");
+
+  // Reveal each heading and paragraph as it scrolls into view
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -15% 0px" });
+
+  document.querySelectorAll("section > *").forEach(function (item) {
+    observer.observe(item);
+  });
+</script>
+</body>
+</html>
